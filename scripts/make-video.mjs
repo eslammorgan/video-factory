@@ -69,8 +69,14 @@ for (const [i, sc] of job.scenes.entries()) {
   if (!sc.image) continue;
   try {
     const q = encodeURIComponent(sc.image);
-    const r = await fetch(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=12&filter_dead=true&mature=false`, {headers: {'User-Agent': 'video-factory/1.0'}});
-    const items = ((await r.json()).results || []).filter((x) => (x.width || 0) >= 700 && /\.(jpe?g|png|webp)(\?|$)/i.test(x.url));
+    const r = await fetch(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=30&filter_dead=true&mature=false`, {headers: {'User-Agent': 'video-factory/1.0'}});
+    // keep only pictures whose title/tags really mention the query words (Openverse search is loose)
+    const words = sc.image.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+    const need = Math.max(1, words.length - 1);
+    const score = (x) => { const t = `${x.title || ''} ${(x.tags || []).map((g) => g.name).join(' ')}`.toLowerCase(); return words.filter((w) => t.includes(w)).length; };
+    const items = ((await r.json()).results || [])
+      .filter((x) => (x.width || 0) >= 700 && /\.(jpe?g|png|webp)(\?|$)/i.test(x.url) && score(x) >= need)
+      .sort((a, b) => score(b) - score(a));
     for (const it of items.slice(0, 4)) {
       const img = await fetch(it.url, {headers: {'User-Agent': 'video-factory/1.0'}});
       const buf = Buffer.from(await img.arrayBuffer());
