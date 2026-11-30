@@ -1,0 +1,30 @@
+{
+  "category": "دين",
+  "page": "زاد",
+  "handle": "@zad.daily",
+  "headingFont": "ArefRuqaa",
+  "bodyFont": "Cairo",
+  "background": [
+    "#16523d",
+    "#0b2e22"
+  ],
+  "text": "#f3e3b5",
+  "accent": "#d4a84b",
+  "logoIcon": "crescent",
+  "religious": true,
+  "music": null,
+  "voice": {
+    "name": "Charon",
+    "instruction": "اقرأ النص ده بالعربي الفصحى المبسطة، بصوت رجالي هادي ووقور، بإيقاع متوسط ووقفات قصيرة بين الجمل:"
+  },
+  "sfx": {
+    "intro": "bell-soft",
+    "scene": "whoosh-low",
+    "outro": "bell-soft"
+  },
+  "rules": [
+    "no music at all",
+    "never draw or show any prophet; never depict the ten promised Paradise, the Mothers of the Believers, the Prophet's daughters or Ahl al-Bayt",
+    "Quran verse: exact text + surah:ayah; hadith: source + grading"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "category": "تصليح البيت",
+  "page": "راجل البيت",
+  "handle": "@ragel.elbeit",
+  "headingFont": "Lalezar",
+  "bodyFont": "Cairo",
+  "background": [
+    "#f26b1d",
+    "#c2470b"
+  ],
+  "text": "#ffffff",
+  "accent": "#1b2a41",
+  "logoIcon": "wrench",
+  "religious": false,
+  "music": null,
+  "voice": {
+    "name": "Puck",
+    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بإيقاع سريع شوية:"
+  },
+  "sfx": {
+    "intro": "hammer",
+    "scene": "whoosh-fast",
+    "outro": "success"
+  },
+  "rules": [
+    "add a safety warning scene for electricity, gas or car work"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "category": "قصص الأنبياء",
+  "page": "أحسن القصص",
+  "handle": "@a7san.alqasas",
+  "headingFont": "Amiri",
+  "bodyFont": "Cairo",
+  "background": [
+    "#1d3766",
+    "#0c1830"
+  ],
+  "text": "#f5e7c0",
+  "accent": "#d9b25c",
+  "logoIcon": "book",
+  "religious": true,
+  "music": null,
+  "voice": {
+    "name": "Charon",
+    "instruction": "اقرأ النص ده بالعربي الفصحى المبسطة، بصوت رجالي هادي ووقور، بإيقاع متوسط ووقفات قصيرة بين الجمل:"
+  },
+  "sfx": {
+    "intro": "reverse-swell",
+    "scene": "whoosh-low",
+    "outro": "bell-soft"
+  },
+  "rules": [
+    "no music at all",
+    "never draw or show any prophet; never depict the ten promised Paradise, the Mothers of the Believers, the Prophet's daughters or Ahl al-Bayt",
+    "Quran verse: exact text + surah:ayah; hadith: source + grading"
+  ]
+}

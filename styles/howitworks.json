@@ -1,0 +1,26 @@
+{
+  "category": "إزاي بتشتغل",
+  "page": "جوّاها إيه؟",
+  "handle": "@gowaha.eh",
+  "headingFont": "Changa",
+  "bodyFont": "Cairo",
+  "background": [
+    "#2f86f2",
+    "#124a9e"
+  ],
+  "text": "#ffffff",
+  "accent": "#ffd23f",
+  "logoIcon": "gear",
+  "religious": false,
+  "music": null,
+  "voice": {
+    "name": "Puck",
+    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بإيقاع سريع شوية:"
+  },
+  "sfx": {
+    "intro": "gears",
+    "scene": "whoosh-fast",
+    "outro": "ding"
+  },
+  "rules": []
+}

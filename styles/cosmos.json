@@ -1,0 +1,26 @@
+{
+  "category": "الكون والفضاء",
+  "page": "الكوزمولوجى",
+  "handle": "@elcosmology.ar",
+  "headingFont": "Changa",
+  "bodyFont": "Cairo",
+  "background": [
+    "#3a1f78",
+    "#0d0722"
+  ],
+  "text": "#ffffff",
+  "accent": "#b98cff",
+  "logoIcon": "planet",
+  "religious": false,
+  "music": null,
+  "voice": {
+    "name": "Orus",
+    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بنبرة فيها دهشة وإيقاع متوسط:"
+  },
+  "sfx": {
+    "intro": "riser",
+    "scene": "whoosh",
+    "outro": "sparkle"
+  },
+  "rules": []
+}

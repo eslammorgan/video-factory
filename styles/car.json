@@ -1,0 +1,28 @@
+{
+  "category": "تصليح العربية",
+  "page": "اعرف عربيتك",
+  "handle": "@e3raf.3arabeytak",
+  "headingFont": "Lalezar",
+  "bodyFont": "Cairo",
+  "background": [
+    "#e63131",
+    "#a81717"
+  ],
+  "text": "#ffffff",
+  "accent": "#ffd23f",
+  "logoIcon": "car",
+  "religious": false,
+  "music": null,
+  "voice": {
+    "name": "Fenrir",
+    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بإيقاع سريع شوية:"
+  },
+  "sfx": {
+    "intro": "engine-start",
+    "scene": "whoosh-fast",
+    "outro": "ratchet"
+  },
+  "rules": [
+    "add a safety warning scene for electricity, gas or car work"
+  ]
+}

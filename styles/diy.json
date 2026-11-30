@@ -1,0 +1,28 @@
+{
+  "category": "اعملها بنفسك",
+  "page": "اعملها بإيدك",
+  "handle": "@e3melha.be.edak",
+  "headingFont": "Marhey",
+  "bodyFont": "Cairo",
+  "background": [
+    "#ffc83d",
+    "#f5a400"
+  ],
+  "text": "#141414",
+  "accent": "#141414",
+  "logoIcon": "hand",
+  "religious": false,
+  "music": null,
+  "voice": {
+    "name": "Puck",
+    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بإيقاع سريع شوية:"
+  },
+  "sfx": {
+    "intro": "pop",
+    "scene": "swipe",
+    "outro": "success"
+  },
+  "rules": [
+    "add a safety warning scene for electricity, gas or car work"
+  ]
+}

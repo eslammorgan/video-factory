@@ -1,0 +1,26 @@
+{
+  "category": "معلومات معمارية",
+  "page": "ابنيها إزاي؟",
+  "handle": "@ebneha.ezay",
+  "headingFont": "ReemKufi",
+  "bodyFont": "Cairo",
+  "background": [
+    "#1f4e79",
+    "#0f2a44"
+  ],
+  "text": "#ffffff",
+  "accent": "#7fd3ff",
+  "logoIcon": "arch",
+  "religious": false,
+  "music": null,
+  "voice": {
+    "name": "Puck",
+    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بإيقاع سريع شوية:"
+  },
+  "sfx": {
+    "intro": "impact",
+    "scene": "whoosh",
+    "outro": "thud"
+  },
+  "rules": []
+}
