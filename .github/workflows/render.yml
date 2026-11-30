@@ -15,11 +15,11 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -37,7 +37,7 @@ jobs:
           if [ -n "${{ github.event.inputs.job }}" ]; then
             echo "${{ github.event.inputs.job }}" > jobs.txt
           else
-            git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'jobs/*.json' > jobs.txt || true
+            git show --pretty=format: --name-only --diff-filter=AM HEAD -- 'jobs/*.json' | sed '/^$/d' > jobs.txt
           fi
           cat jobs.txt
 
@@ -45,7 +45,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
         run: |
-          while read -r f; do [ -n "$f" ] && node scripts/make-video.mjs "$f"; done < jobs.txt
+          mkdir -p out
+          while read -r f; do if [ -n "$f" ]; then node scripts/make-video.mjs "$f"; fi; done < jobs.txt
           ls -la out
 
       # The video is never committed to the repo. It is kept as a temporary file for 7 days
