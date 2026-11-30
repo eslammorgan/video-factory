@@ -15,12 +15,13 @@
   "music": null,
   "voice": {
     "name": "Puck",
-    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بإيقاع سريع شوية:"
+    "instruction": "Arabic narrator. Accent: Egyptian Arabic (Cairo dialect). Voice: energetic, friendly male content creator explaining to a friend. Pace: fast and lively."
   },
   "sfx": {
     "intro": "impact",
     "scene": "whoosh",
     "outro": "thud"
   },
-  "rules": []
+  "rules": [],
+  "presenter": true
 }

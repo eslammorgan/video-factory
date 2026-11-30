@@ -22,7 +22,7 @@ const seconds = (f) => parseFloat(sh('ffprobe', ['-v', 'error', '-show_entries',
 
 async function tts(text) {
   const body = {
-    contents: [{parts: [{text: `${style.voice.instruction}\n\n${text}`}]}],
+    contents: [{parts: [{text: `### DIRECTOR'S NOTES (do not read these notes aloud)\n${style.voice.instruction}\nRead ONLY the transcript below, word for word, nothing else.\n\n### TRANSCRIPT\n${text}`}]}],
     generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: style.voice.name}}}},
   };
   let last = '';
@@ -63,11 +63,35 @@ if (KEY) {
   console.warn('No GEMINI_API_KEY: rendering a silent preview.');
 }
 
+// pictures: free images (CC0 / public domain only) from Openverse, one per scene
+for (const [i, sc] of job.scenes.entries()) {
+  sc.imageFile = null;
+  if (!sc.image) continue;
+  try {
+    const q = encodeURIComponent(sc.image);
+    const r = await fetch(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=12&filter_dead=true&mature=false`, {headers: {'User-Agent': 'video-factory/1.0'}});
+    const items = ((await r.json()).results || []).filter((x) => (x.width || 0) >= 700 && /\.(jpe?g|png|webp)(\?|$)/i.test(x.url));
+    for (const it of items.slice(0, 4)) {
+      const img = await fetch(it.url, {headers: {'User-Agent': 'video-factory/1.0'}});
+      const buf = Buffer.from(await img.arrayBuffer());
+      if (!img.ok || buf.length < 20000) continue;
+      const ext = (it.url.match(/\.(jpe?g|png|webp)/i)?.[1] || 'jpg').toLowerCase();
+      fs.writeFileSync(`${buildDir}/img-${i}.${ext}`, buf);
+      sc.imageFile = `build/${id}/img-${i}.${ext}`;
+      sc.imageCredit = `${it.title || ''} — ${it.license} — ${it.foreign_landing_url || it.url}`;
+      console.log(`image ${i}: "${sc.image}" -> ${it.license} ${it.url}`);
+      break;
+    }
+  } catch (e) { console.warn(`image ${i} failed:`, e.message); }
+  if (!sc.imageFile) console.warn(`image ${i}: nothing free found for "${sc.image}", using the drawn icon`);
+}
+
 // scene lengths: proportional to how much is said in each scene
 const bodyS = Math.max(MIN_S - OUTRO_S, voice ? voiceS + 0.4 : job.scenes.length * 3);
 const weights = job.scenes.map((s) => Math.max(8, s.say.length));
 const sum = weights.reduce((a, b) => a + b, 0);
-const sceneFrames = weights.map((w) => Math.max(45, Math.round((w / sum) * bodyS * FPS)));
+// every scene stays between 3 and 4 seconds
+const sceneFrames = weights.map((w) => Math.min(4 * FPS, Math.max(3 * FPS, Math.round((w / sum) * bodyS * FPS))));
 const props = {style, job: {...job, id}, voice, sceneFrames, outroFrames: OUTRO_S * FPS};
 fs.writeFileSync(`${buildDir}/props.json`, JSON.stringify(props));
 const total = (sceneFrames.reduce((a, b) => a + b, 0) + OUTRO_S * FPS) / FPS;
@@ -75,3 +99,11 @@ console.log(`scenes: ${job.scenes.length}, total ${total.toFixed(1)}s`);
 
 execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'Video', `out/${id}.mp4`, `--props=${buildDir}/props.json`, '--codec=h264', '--crf=20'], {stdio: 'inherit'});
 console.log(`done: out/${id}.mp4`);
+
+// small preview stills (one per scene) so the result can be checked without downloading the video
+fs.mkdirSync(`out/preview-${id}`, {recursive: true});
+let at = 0;
+for (const [i, f] of sceneFrames.entries()) {
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', ((at + f * 0.6) / FPS).toFixed(2), '-i', `out/${id}.mp4`, '-frames:v', '1', '-vf', 'scale=360:-1', `out/preview-${id}/scene-${i + 1}.jpg`]);
+  at += f;
+}

@@ -10,6 +10,9 @@ on:
         description: 'Job file to render, e.g. jobs/sample-gowaha-fridge.json'
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   render:
     runs-on: ubuntu-22.04
@@ -56,3 +59,12 @@ jobs:
           name: videos-${{ github.run_number }}
           path: out/*.mp4
           retention-days: 7
+
+      # Small preview pictures (one per scene, no video) on the 'previews' branch, replaced every run.
+      - name: Publish preview stills
+        run: |
+          mkdir -p /tmp/prev && cp -r out/preview-* /tmp/prev/ 2>/dev/null || exit 0
+          cd /tmp/prev && git init -q && git checkout -q -b previews
+          git config user.name "video-factory" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "previews ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" previews

@@ -1,45 +1,16 @@
 {
   "id": "sample-gowaha-fridge",
   "style": "howitworks",
-  "title": "إزاي التلاجة بتبرد؟",
+  "title": "ليه ضهر التلاجة سخن؟",
   "scenes": [
-    {
-      "text": "التلاجة مش بتعمل برد!",
-      "say": "تعرف إن التلاجة مش بتعمل برد أصلًا؟",
-      "icon": "fridge",
-      "highlight": "برد!"
-    },
-    {
-      "text": "هي بتسحب السخونية لبرّه",
-      "say": "هي بتسحب السخونية من جوّه وترميها برّه.",
-      "icon": "fire",
-      "highlight": "السخونية"
-    },
-    {
-      "text": "غاز بيتبخر جوّه",
-      "say": "جوّه المواسير في غاز تبريد، أول ما بيتبخر بيشفط حرارة الأكل.",
-      "icon": "snow",
-      "highlight": "بيتبخر"
-    },
-    {
-      "text": "الكمبروسر بيضغطه",
-      "say": "بعدها الكمبروسر يضغط الغاز ده فيسخن جامد.",
-      "icon": "gear",
-      "highlight": "الكمبروسر"
-    },
-    {
-      "text": "والشبكة اللي ورا بتطلّع الحرارة",
-      "say": "ويعدي على الشبكة اللي ورا التلاجة، يطلّع الحرارة في الأوضة ويرجع تاني.",
-      "icon": "bolt",
-      "highlight": "ورا"
-    },
-    {
-      "text": "علشان كده ضهرها سخن",
-      "say": "علشان كده ضهر التلاجة دايمًا سخن. سيب بينه وبين الحيطة مسافة.",
-      "icon": "check",
-      "highlight": "سخن"
-    }
+    {"kind": "hook", "text": "ليه ضهر التلاجة سخن؟", "say": "عمرك لمست ضهر التلاجة ولقيته سخن؟", "image": "refrigerator kitchen", "icon": "fridge", "pose": "explain", "highlight": "سخن؟"},
+    {"kind": "fact", "text": "التلاجة مش بتعمل برد", "say": "التلاجة أصلًا مش بتعمل برد.", "image": "open refrigerator food", "icon": "snow", "pose": "think", "highlight": "برد"},
+    {"kind": "fact", "text": "بتسحب الحرارة من الأكل", "say": "هي بتسحب الحرارة من الأكل اللي جوّاها.", "image": "refrigerator coils", "icon": "fire", "pose": "point", "highlight": "الحرارة"},
+    {"kind": "fact", "text": "والكمبروسر بيرميها برّه", "say": "والكمبروسر بيضغط الغاز ويرمي الحرارة دي برّه.", "image": "refrigerator compressor", "icon": "gear", "pose": "point", "highlight": "الكمبروسر"},
+    {"kind": "problem", "text": "لازقة في الحيطة؟", "say": "المشكلة لو التلاجة لازقة في الحيطة، الحرارة مش بتطلع.", "image": "kitchen wall appliance", "icon": "warning", "pose": "shrug", "highlight": "الحيطة؟"},
+    {"kind": "problem", "text": "شغل زيادة وكهربا أكتر", "say": "فالكمبروسر يشتغل أكتر والفاتورة تعلى.", "image": "electricity meter", "icon": "bolt", "pose": "warn", "highlight": "أكتر"},
+    {"kind": "solution", "text": "سيب ١٠ سم ورا التلاجة", "say": "الحل: سيب عشرة سنتي على الأقل بينها وبين الحيطة.", "image": "measuring tape", "icon": "check", "pose": "point", "highlight": "١٠"},
+    {"kind": "tip", "text": "ونضّف الشبكة اللي ورا", "say": "ونضّف الشبكة اللي ورا من التراب كل كام شهر.", "image": "cleaning brush dust", "icon": "check", "pose": "cheer", "highlight": "نضّف"}
   ],
-  "cta": "تابع جوّاها إيه؟ علشان تعرف كل حاجة بتشتغل إزاي",
-  "rev": 2
+  "cta": "تابع جوّاها إيه؟ وشوف كل حاجة بتشتغل إزاي"
 }

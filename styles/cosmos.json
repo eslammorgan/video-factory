@@ -15,12 +15,13 @@
   "music": null,
   "voice": {
     "name": "Orus",
-    "instruction": "اقرأ النص ده باللهجة المصرية، بصوت رجالي حماسي وواضح زي صانع محتوى، بنبرة فيها دهشة وإيقاع متوسط:"
+    "instruction": "Arabic narrator. Accent: Egyptian Arabic (Cairo dialect). Voice: energetic, friendly male content creator explaining to a friend. Pace: medium, with a sense of wonder."
   },
   "sfx": {
     "intro": "riser",
     "scene": "whoosh",
     "outro": "sparkle"
   },
-  "rules": []
+  "rules": [],
+  "presenter": true
 }

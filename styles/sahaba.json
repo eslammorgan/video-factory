@@ -15,7 +15,7 @@
   "music": null,
   "voice": {
     "name": "Charon",
-    "instruction": "اقرأ النص ده بالعربي الفصحى المبسطة، بصوت رجالي هادي ووقور، بإيقاع متوسط ووقفات قصيرة بين الجمل:"
+    "instruction": "Arabic narrator. Accent: clear Modern Standard Arabic, simple words. Voice: calm, warm, respectful male. Pace: medium, short natural pauses between sentences."
   },
   "sfx": {
     "intro": "wind-soft",
@@ -26,5 +26,6 @@
     "no music at all",
     "never draw or show any prophet; never depict the ten promised Paradise, the Mothers of the Believers, the Prophet's daughters or Ahl al-Bayt",
     "Quran verse: exact text + surah:ayah; hadith: source + grading"
-  ]
+  ],
+  "presenter": true
 }
