@@ -122,7 +122,7 @@ const SceneView: React.FC<{scene: Scene; s: Style; frames: number}> = ({scene, s
       <div style={{position: 'absolute', left: 470, top: 1360, width: 300, height: 300, borderRadius: '50%', background: KIND[kind].color,
         border: `10px solid ${s.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 14px 0 rgba(0,0,0,.18)',
         transform: `scale(${spring({frame: local - 8, fps, config: {damping: 8}})}) rotate(${Math.sin(local / 8) * 6}deg)`}}>
-        <Icon name={KIND[kind].icon} color="#fff" accent="#fff" size={190} />
+        <Icon name={KIND[kind].icon} color={KIND[kind].color} accent="#fff" size={190} />
       </div>
     </AbsoluteFill>
   );
