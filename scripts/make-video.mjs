@@ -63,24 +63,39 @@ if (KEY) {
   console.warn('No GEMINI_API_KEY: rendering a silent preview.');
 }
 
+// Wikimedia Commons fallback: public-domain / CC0 files only
+async function commons(query) {
+  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(query + ' filetype:bitmap')}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1280`;
+  const j = await (await fetch(u, {headers: {'User-Agent': 'video-factory/1.0 (github.com/eslammorgan/video-factory)'}})).json().catch(() => ({}));
+  const pages = Object.values(j?.query?.pages || {});
+  const out = pages.map((p) => {
+    const ii = p.imageinfo?.[0] || {}; const lic = (ii.extmetadata?.LicenseShortName?.value || '').toLowerCase();
+    return {title: p.title.replace(/^File:/, ''), tags: [], url: ii.thumburl || ii.url, width: ii.thumbwidth || ii.width, license: lic, foreign_landing_url: ii.descriptionurl, source: 'commons'};
+  }).filter((x) => x.url && /public domain|^pd|cc0/.test(x.license));
+  console.log(`  commons returned ${out.length} free files for "${query}"`);
+  return out;
+}
+
 // pictures: free images (CC0 / public domain only) from Openverse, one per scene
 for (const [i, sc] of job.scenes.entries()) {
   sc.imageFile = null;
   if (!sc.image) continue;
   try {
     const q = encodeURIComponent(sc.image);
-    const r = await fetch(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=30&filter_dead=true&mature=false`, {headers: {'User-Agent': 'video-factory/1.0'}});
+    const r = await fetch(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&page_size=20&filter_dead=true&mature=false`, {headers: {'User-Agent': 'video-factory/1.0'}});
     // keep only pictures whose title/tags really mention the query words (Openverse search is loose)
     const words = sc.image.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
     const need = 1;
     const score = (x) => { const t = `${x.title || ''} ${(x.tags || []).map((g) => g.name || g).join(' ')} ${x.description || ''}`.toLowerCase(); return words.filter((w) => t.includes(w)).length; };
-    const all = (await r.json()).results || [];
-    console.log(`image ${i}: openverse returned ${all.length} for "${sc.image}"`);
+    const body = await r.json().catch(() => ({}));
+    let all = body.results || [];
+    console.log(`image ${i}: openverse ${r.status} returned ${all.length} for "${sc.image}"${all.length ? '' : ' ' + JSON.stringify(body).slice(0, 160)}`);
+    if (!all.filter((x) => score(x) >= need).length) all = all.concat(await commons(sc.image));
     const items = all
-      .filter((x) => (x.width || 0) >= 700 && /\.(jpe?g|png|webp)(\?|$)/i.test(x.url) && score(x) >= need)
+      .filter((x) => (x.width || 0) >= 700 && (x.source === 'commons' || /\.(jpe?g|png|webp)(\?|$)/i.test(x.url)) && score(x) >= need)
       .sort((a, b) => score(b) - score(a));
     for (const it of items.slice(0, 4)) {
-      const img = await fetch(it.url, {headers: {'User-Agent': 'video-factory/1.0'}});
+      const img = await fetch(it.url, {headers: {'User-Agent': 'video-factory/1.0 (github.com/eslammorgan/video-factory)'}});
       const buf = Buffer.from(await img.arrayBuffer());
       if (!img.ok || buf.length < 20000) continue;
       const ext = (it.url.match(/\.(jpe?g|png|webp)/i)?.[1] || 'jpg').toLowerCase();
