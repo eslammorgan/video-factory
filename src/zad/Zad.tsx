@@ -8,7 +8,7 @@ import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpo
 
 const C = {night1: '#0C0F26', night2: '#25243D', sky: '#8FBCE4', grass: '#589E49', cream: '#E7DEC6', earth: '#806646', cloud: '#9BAEBF', gold: '#E0BF5B', white: '#F6F8F6'};
 const INK = '#1B1D33', SKIN = '#C9A27C', RED = '#D9473F';
-const W = 1080, H = 1920, GROUND = 1200;
+const W = 1080, H = 1920, GROUND = 1500;
 export const XFADE = 15;
 
 export type Setting = 'city' | 'garden' | 'bedroom' | 'room' | 'paradise' | 'open';
@@ -31,6 +31,7 @@ function useFonts(list: [string, string][]) {
       .then(() => continueRender(h)).catch(() => continueRender(h));
   }, [h]);
 }
+const strip = (x: string) => x.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 /* ================= الأماكن ================= */
@@ -54,7 +55,7 @@ const CityNight: React.FC = () => {
     <AbsoluteFill>
       <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.night1} 0%, ${C.night2} 70%, #34335A 100%)`}} />
       <Stars />
-      <Moon x={760} y={250} />
+      <Moon x={800} y={600} />
       {blds.map(([x, h, w], i) => <div key={i} style={{position: 'absolute', left: x, top: GROUND - h, width: w, height: h, background: '#1A1C3A', borderRadius: '6px 6px 0 0'}} />)}
       <div style={{position: 'absolute', left: 0, right: 0, top: GROUND, bottom: 0, background: '#121430'}} />
     </AbsoluteFill>
@@ -66,7 +67,7 @@ const Garden: React.FC<{grow: boolean}> = ({grow}) => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: `linear-gradient(180deg, #7FB2E0 0%, ${C.sky} 30%, #F4E7CB 70%, #F7EBD2 100%)`}} />
-      <Sun x={760} y={480} />
+      <Sun x={820} y={560} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <path d={`M0 ${GROUND - 40} Q 300 ${GROUND - 110} 620 ${GROUND - 60} T ${W} ${GROUND - 70} V ${H} H 0 Z`} fill="#8CCB6E" />
         <rect x={0} y={GROUND + 10} width={W} height={H} fill={C.grass} />
@@ -92,7 +93,7 @@ const Room: React.FC<{season: boolean}> = ({season}) => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: `linear-gradient(180deg, #EFE3C9 0%, ${C.cream} 100%)`}} />
-      <div style={{position: 'absolute', left: 620, top: 520, width: 300, height: 360, background: C.sky, border: `16px solid ${C.earth}`, borderRadius: 6, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 640, top: 640, width: 330, height: 420, background: C.sky, border: `16px solid ${C.earth}`, borderRadius: 6, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 70, top: 60, width: 160, height: 160, borderRadius: '50%', background: col, transition: 'none', opacity: 0.9}} />
         <div style={{position: 'absolute', left: 145, top: 200, width: 12, height: 160, background: C.earth}} />
         <div style={{position: 'absolute', left: 134, top: 0, width: 8, height: '100%', background: C.earth}} />
@@ -105,7 +106,7 @@ const Room: React.FC<{season: boolean}> = ({season}) => {
 const Bedroom: React.FC = () => (
   <AbsoluteFill>
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.night2} 0%, #2C2A4A 100%)`}} />
-    <div style={{position: 'absolute', left: 640, top: 520, width: 260, height: 300, background: C.night1, border: `14px solid ${C.earth}`, borderRadius: 6, overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: 690, top: 640, width: 300, height: 360, background: C.night1, border: `14px solid ${C.earth}`, borderRadius: 6, overflow: 'hidden'}}>
       <Stars n={14} top={10} bottom={280} />
       <Moon x={140} y={40} r={30} />
     </div>
@@ -117,8 +118,8 @@ const Paradise: React.FC = () => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: `linear-gradient(180deg, #F7E6B8 0%, #F3EBD9 45%, ${C.sky} 100%)`}} />
-      <div style={{position: 'absolute', left: W / 2 - 330, top: 560, width: 660, height: 120, borderRadius: '50%', background: '#FFFFFF', opacity: 0.9, filter: 'blur(4px)'}} />
-      <svg viewBox="0 0 300 160" width={480} height={256} style={{position: 'absolute', left: W / 2 - 240, top: 380, opacity: ease(f, 6, 30), filter: 'drop-shadow(0 0 30px rgba(246,218,110,.8))'}}>
+      <div style={{position: 'absolute', left: W / 2 - 330, top: 740, width: 660, height: 120, borderRadius: '50%', background: '#FFFFFF', opacity: 0.9, filter: 'blur(4px)'}} />
+      <svg viewBox="0 0 300 160" width={480} height={256} style={{position: 'absolute', left: W / 2 - 240, top: 560, opacity: ease(f, 6, 30), filter: 'drop-shadow(0 0 30px rgba(246,218,110,.8))'}}>
         <rect x={60} y={70} width={180} height={80} fill="#F3E2B0" /><path d="M150 18 a46 46 0 0 1 46 52 h-92 a46 46 0 0 1 46 -52z" fill={C.gold} />
         <rect x={30} y={40} width={22} height={110} fill="#EAD49A" /><rect x={248} y={40} width={22} height={110} fill="#EAD49A" />
         <path d="M41 20 l11 20 h-22z M259 20 l11 20 h-22z" fill={C.gold} /><path d="M135 150 v-40 a15 15 0 0 1 30 0 v40z" fill={C.gold} />
@@ -137,7 +138,7 @@ const Open: React.FC = () => (
 
 /* ================= الشخصيات (من غير أي تفاصيل وش) ================= */
 type PersonP = {kind: 'man' | 'woman' | 'elder_woman'; pose: Pose; glow?: boolean; local: number; scale?: number};
-const Person: React.FC<PersonP> = ({kind, pose, glow, local, scale = 1}) => {
+const Person: React.FC<PersonP> = ({kind, pose, glow, local, scale = 1.5}) => {
   const f = useCurrentFrame();
   const draw = ease(local, 2, 20), fill = ease(local, 10, 24);
   const robe = glow ? '#FFFFFF' : kind === 'man' ? '#E9EEF2' : kind === 'elder_woman' ? C.cloud : '#4B6488';
@@ -243,7 +244,7 @@ const BadgeRow: React.FC<{badges: Badge[]}> = ({badges}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{position: 'absolute', top: 530, left: 60, right: 60, display: 'flex', justifyContent: 'flex-start', gap: 50, direction: 'rtl'}}>
+    <div style={{position: 'absolute', top: 650, left: 40, right: 40, display: 'flex', justifyContent: 'flex-start', gap: 50, direction: 'rtl'}}>
       {badges.slice(0, 4).map((b, i) => {
         const p = spring({frame: f - 22 - i * 14, fps, config: {damping: 9, mass: 0.6}});
         return (
@@ -264,17 +265,17 @@ const TopText: React.FC<{scene: ZadScene; local: number; frames: number; band: '
   const kws = (scene.keywords || (scene.keyword ? [scene.keyword] : [])).filter(Boolean);
   const words = (scene.kind === 'hook' ? scene.text || '' : scene.dua || '').split(/\s+/).filter(Boolean);
   const len = words.join(' ').length;
-  const size = scene.kind === 'hook' ? (len < 26 ? 80 : 66) : len < 22 ? 92 : len < 34 ? 80 : len < 48 ? 68 : 58;
+  const size = scene.kind === 'hook' ? (len < 26 ? 96 : 80) : len < 22 ? 112 : len < 34 ? 96 : len < 48 ? 82 : 70;
   return (
     <>
-      {band === 'solid' ? <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 440, background: '#1E1B2E'}} />
+      {band === 'solid' ? <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 520, background: '#1E1B2E'}} />
         : <div style={{position: 'absolute', left: -120, right: -120, top: -260, height: 760, background: 'radial-gradient(ellipse at 50% 60%, rgba(18,16,40,.62) 0%, rgba(18,16,40,.35) 45%, rgba(18,16,40,0) 72%)'}} />}
       <div style={{position: 'absolute', top: 205, left: 90, right: 200, textAlign: 'center', direction: 'rtl', opacity: inA * out, transform: `translateY(${(1 - inA) * 26}px)`}}>
         <div style={{fontFamily: scene.kind === 'hook' ? 'CairoZ' : 'AmiriZ', fontWeight: scene.kind === 'hook' ? 800 : 400, fontSize: size, lineHeight: 1.45, color: C.white, textShadow: '0 3px 14px rgba(0,0,0,.45)'}}>
-          {words.map((w, i) => <span key={i} style={{display: 'inline-block', margin: '0 9px', color: kws.some((k) => w.includes(k)) ? C.gold : C.white}}>{w}</span>)}
+          {words.map((w, i) => <span key={i} style={{display: 'inline-block', margin: '0 9px', color: kws.some((k) => strip(w).includes(strip(k))) ? C.gold : C.white}}>{w}</span>)}
         </div>
         {kws.length ? <div style={{width: 120, height: 3, margin: '6px auto 0', background: C.gold, transform: `scaleX(${ease(local, 16, 30)})`}} /> : null}
-        {scene.en ? <div style={{fontFamily: 'NunitoZ', fontWeight: 600, fontSize: 30, color: '#E6ECF4', marginTop: 12, direction: 'ltr', opacity: ease(local, 12, 24)}}>{scene.en}</div> : null}
+        {scene.en ? <div style={{fontFamily: 'NunitoZ', fontWeight: 600, fontSize: 36, color: '#E6ECF4', marginTop: 12, direction: 'ltr', opacity: ease(local, 12, 24)}}>{scene.en}</div> : null}
       </div>
     </>
   );
@@ -283,7 +284,7 @@ const TopText: React.FC<{scene: ZadScene; local: number; frames: number; band: '
 const SourcesCard: React.FC<{list: string[]; local: number}> = ({list, local}) => {
   const a = ease(local, 4, 18);
   return (
-    <div style={{position: 'absolute', top: 520, left: 120, right: 120, padding: '44px 40px', borderRadius: 36, background: 'rgba(12,15,38,.78)', border: `3px solid ${C.gold}`, direction: 'rtl', textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 26}px)`}}>
+    <div style={{position: 'absolute', top: 640, left: 100, right: 100, padding: '44px 40px', borderRadius: 36, background: 'rgba(12,15,38,.78)', border: `3px solid ${C.gold}`, direction: 'rtl', textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 26}px)`}}>
       <div style={{fontFamily: 'CairoZ', fontWeight: 800, fontSize: 56, color: C.gold, marginBottom: 18}}>المصادر</div>
       {list.map((s, i) => <div key={i} style={{fontFamily: 'CairoZ', fontSize: 42, color: C.white, lineHeight: 1.7, opacity: ease(local, 10 + i * 5, 22 + i * 5)}}>{s}</div>)}
       <div style={{fontFamily: 'AmiriZ', fontSize: 70, color: C.white, marginTop: 20, opacity: ease(local, 30, 44)}}>آمِين</div>
@@ -301,17 +302,17 @@ const SceneView: React.FC<{scene: ZadScene; frames: number}> = ({scene, frames})
   const glow = !!scene.prophet;
   const band = setting === 'room' || setting === 'bedroom' ? 'solid' : 'soft';
   const BG = {city: <CityNight />, garden: <Garden grow={scene.effect === 'flowers' || setting === 'garden'} />, bedroom: <Bedroom />, room: <Room season={scene.effect === 'season'} />, paradise: <Paradise />, open: <Open />}[setting];
-  const personTop = pose === 'sujood' ? GROUND - 200 : pose === 'sleeping' ? GROUND - 250 : GROUND - 496;
-  const personLeft = pose === 'sleeping' ? 120 : pose === 'sujood' ? 230 : setting === 'garden' ? 180 : W / 2 - 200;
+  const personTop = pose === 'sujood' ? GROUND - 330 : pose === 'sleeping' ? GROUND - 390 : GROUND - 744;
+  const personLeft = pose === 'sleeping' ? 30 : pose === 'sujood' ? 150 : setting === 'garden' ? 60 : W / 2 - 300;
   return (
     <AbsoluteFill style={{opacity: fade}}>
       {BG}
-      {setting === 'city' ? <div style={{position: 'absolute', left: W / 2 - 150, top: GROUND - 10, width: 220, height: 22, borderRadius: 4, background: C.grass}} /> : null}
+      {setting === 'city' ? <div style={{position: 'absolute', left: W / 2 - 260, top: GROUND - 10, width: 340, height: 22, borderRadius: 4, background: C.grass}} /> : null}
       {scene.effect === 'dome' ? <Dome cx={410} /> : null}
       {kind !== 'sources' ? (
         who === 'family' ? (
-          <div style={{position: 'absolute', left: 170, top: GROUND - 430, display: 'flex', gap: 10}}>
-            {(['man', 'elder_woman', 'woman', 'man'] as const).map((k, i) => <Person key={i} kind={k} pose="walking" local={local - i * 3} scale={i === 3 ? 0.62 : 0.85} />)}
+          <div style={{position: 'absolute', left: 40, top: GROUND - 640, display: 'flex', gap: 0}}>
+            {(['man', 'elder_woman', 'woman', 'man'] as const).map((k, i) => <Person key={i} kind={k} pose="walking" local={local - i * 3} scale={i === 3 ? 0.9 : 1.2} />)}
           </div>
         ) : (
           <div style={{position: 'absolute', left: personLeft, top: personTop}}>
@@ -320,8 +321,8 @@ const SceneView: React.FC<{scene: ZadScene; frames: number}> = ({scene, frames})
           </div>
         )
       ) : null}
-      {scene.effect === 'heart_glow' ? <HeartGlow x={W / 2 - 10} y={GROUND - 640} /> : null}
-      {scene.effect === 'heart_glow' || scene.effect === 'sparkles' || glow ? <Sparkles cx={W / 2} cy={GROUND - 300} /> : null}
+      {scene.effect === 'heart_glow' ? <HeartGlow x={W / 2 + 40} y={GROUND - 980} /> : null}
+      {scene.effect === 'heart_glow' || scene.effect === 'sparkles' || glow ? <Sparkles cx={W / 2} cy={GROUND - 500} /> : null}
       {scene.badges && scene.badges.length ? <BadgeRow badges={scene.badges} /> : null}
       {kind === 'sources' ? <SourcesCard list={scene.sources || []} local={local} /> : <TopText scene={scene} local={local} frames={frames} band={band} />}
     </AbsoluteFill>
