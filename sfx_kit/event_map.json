@@ -1,0 +1,31 @@
+{
+ "_note": "كل حدث بصري -> صوت من المكتبة. gain_db نسبي للقمة، النطاق المقترح يتظبط بالودن بعد أول مكس.",
+ "events": {
+  "scene_transition_soft":   {"sfx": ["whoosh_short","swish_fast"], "gain_db": -14, "offset_s": -0.10, "use": "تلاشي بين مشاهد (duaa، 2D)"},
+  "scene_transition_camera": {"sfx": ["whoosh_long","zoom_in"],     "gain_db": -12, "offset_s": -0.15, "use": "حركة كاميرا 3D (3dstyle)"},
+  "hard_cut":                {"sfx": ["thud_soft"],                 "gain_db": -16, "offset_s": 0.0,   "use": "قطع حاد"},
+  "title_in":                {"sfx": ["pop_soft"],                  "gain_db": -16, "offset_s": 0.0,   "use": "ظهور عنوان أو كارت"},
+  "chip_in":                 {"sfx": ["click_ui","pop_bubble"],     "gain_db": -17, "offset_s": 0.0,   "use": "ظهور شريحة فولت/أمبير/وات أو أيقونة"},
+  "keyword_highlight":       {"sfx": ["ding_ui"],                   "gain_db": -22, "offset_s": 0.0,   "use": "الكلمة الذهبية"},
+  "number_tick":             {"sfx": ["counter_blip","tick"],       "gain_db": -22, "offset_s": 0.0,   "use": "عداد بيزيد، كل رقم أو كل 3 أرقام"},
+  "value_up":                {"sfx": ["value_up"],                  "gain_db": -18, "offset_s": 0.0,   "use": "قيمة بتكبر"},
+  "danger_over_limit":       {"sfx": ["warning_buzz","zap"],        "gain_db": -16, "offset_s": 0.0,   "use": "الشريحة بتحمر"},
+  "glow_on":                 {"sfx": ["glow_on"],                   "gain_db": -16, "offset_s": -0.1,  "use": "لمبة أو عنصر بينور"},
+  "electric_flow":           {"sfx": ["electric_hum"],              "gain_db": -26, "offset_s": 0.0,   "use": "لقطة سلك فيها تيار"},
+  "water_drop":              {"sfx": ["drop"],                     "gain_db": -18, "offset_s": 0.0,   "use": "قطرات"},
+  "spiritual_sparkle":       {"sfx": ["sparkle","chime_soft"],      "gain_db": -20, "offset_s": 0.0,   "use": "رمز روحاني، قلب، نور، قبة"},
+  "heart_appears":          {"sfx": ["heartbeat"],                  "gain_db": -20, "offset_s": 0.0,   "use": "قلب بيطلع"},
+  "ending_card":             {"sfx": ["bell_warm","pad_close"],     "gain_db": -18, "offset_s": 0.0,   "use": "خاتمة / آمين"}
+ },
+ "ambience_beds": {
+  "night": {"sfx": "night_crickets", "gain_db": -30, "loop": true},
+  "day":   {"sfx": "birds",          "gain_db": -32, "loop": true},
+  "indoor":{"sfx": "room_tone",      "gain_db": -34, "loop": true},
+  "garden_water": {"sfx": "water_pour", "gain_db": -26, "loop": false}
+ },
+ "families": {
+  "dark_diagram_3d":  {"density_per_min": "15-25", "palette": ["pop_soft","click_ui","whoosh_long","counter_blip"], "bed": null},
+  "2d_character_islamic": {"density_per_min": "10-18", "palette": ["whoosh_short","ding_ui","sparkle","chime_soft","pad_close"], "bed": "night|day|indoor حسب المشهد"},
+  "cream_paper_technical": {"density_per_min": "8-15", "palette": ["pop_soft","tick_tock","swish_fast"], "bed": null}
+ }
+}
