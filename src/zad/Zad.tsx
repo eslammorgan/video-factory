@@ -92,8 +92,8 @@ const Person: React.FC<{pose: Pose; glow: boolean; local: number}> = ({pose, glo
   } else if (pose === 'sitting') {
     body = (<g transform={`translate(0 ${breathe})`}>
       <path d="M90 320 Q 170 280 250 320 L 240 200 Q 170 160 100 200 Z" fill={robe} fillOpacity={fill} {...stroke} />
-      <circle cx={170} cy={140} r={44} fill={skin} fillOpacity={fill} {...stroke} />
-      <path d="M126 138 Q 170 80 214 138 L 214 180 Q 170 168 126 180 Z" fill={scarf} fillOpacity={fill} {...stroke} />
+      <path d="M112 142 Q 112 82 170 82 Q 228 82 228 142 L 232 205 Q 170 192 108 205 Z" fill={scarf} fillOpacity={fill} {...stroke} />
+      <ellipse cx={170} cy={144} rx={38} ry={44} fill={skin} fillOpacity={fill} {...stroke} />
       <path d="M115 240 Q 160 270 200 250 M225 240 Q 190 270 150 255" fill="none" {...stroke} />
     </g>);
   } else {
@@ -105,8 +105,8 @@ const Person: React.FC<{pose: Pose; glow: boolean; local: number}> = ({pose, glo
       <path d={armL} fill="none" {...stroke} stroke={glow ? '#FFFFFF' : robe} strokeWidth={22} />
       <path d={armR} fill="none" {...stroke} stroke={glow ? '#FFFFFF' : robe} strokeWidth={22} />
       {pose === 'raise_hands' ? <><circle cx={105} cy={92 - lift} r={13} fill={skin} fillOpacity={fill} /><circle cx={235} cy={92 - lift} r={13} fill={skin} fillOpacity={fill} /></> : null}
-      <circle cx={170} cy={110} r={44} fill={skin} fillOpacity={fill} {...stroke} />
-      {!glow ? <path d="M126 108 Q 170 50 214 108 L 220 175 Q 170 160 120 175 Z" fill={scarf} fillOpacity={fill} {...stroke} /> : null}
+      {!glow ? <path d="M112 112 Q 112 52 170 52 Q 228 52 228 112 L 232 178 Q 170 165 108 178 Z" fill={scarf} fillOpacity={fill} {...stroke} /> : null}
+      <ellipse cx={170} cy={114} rx={38} ry={44} fill={skin} fillOpacity={fill} {...stroke} />
       {pose === 'watering' ? (<g opacity={fill}>
         <path d="M270 190 h50 v40 h-50 z M320 200 l45 -25" fill={C.cloud} stroke={line} strokeWidth={5} />
         {[0, 1, 2].map((i) => <circle key={i} cx={365 + i * 6} cy={190 + ((local * 4 + i * 20) % 90)} r={5} fill="#7FC3F0" />)}
