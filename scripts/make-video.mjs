@@ -9,6 +9,7 @@ const FPS = 30, MIN_S = 20, MAX_S = 30, OUTRO_S = 2;
 const jobPath = process.argv[2];
 if (!jobPath) { console.error('usage: node scripts/make-video.mjs jobs/<id>.json'); process.exit(1); }
 const job = JSON.parse(fs.readFileSync(jobPath, 'utf8'));
+if (job.page === 'zad') { const {makeZad} = await import('./make-zad.mjs'); await makeZad(job, jobPath); process.exit(0); }
 const style = JSON.parse(fs.readFileSync(`styles/${job.style}.json`, 'utf8'));
 const id = job.id || path.basename(jobPath, '.json');
 const buildDir = `public/build/${id}`;
