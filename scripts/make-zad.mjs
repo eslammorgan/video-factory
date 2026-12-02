@@ -57,14 +57,16 @@ export async function makeZad(job, jobPath) {
   const ev = []; const sec = (f) => +(f / FPS).toFixed(2);
   job.scenes.forEach((s, i) => {
     const st = starts[i], dur = frames[i];
-    const sky = s.sky || 'night';
-    ev.push({t: sec(st + 2), event: `ambience:${sky === 'day' ? 'day' : 'night'}`, dur: +(dur / FPS).toFixed(2)});
+    const day = ['garden', 'paradise', 'room'].includes(s.setting) || s.sky === 'day';
+    ev.push({t: sec(st + 2), event: `ambience:${day ? 'day' : 'night'}`, dur: +(dur / FPS).toFixed(2)});
     if (i > 0) ev.push({t: sec(st), event: 'scene_transition_soft'});
     if ((s.kind || 'dua') === 'sources') { ev.push({t: sec(st + 8), event: 'title_in'}); ev.push({t: sec(st + 34), event: 'ending_card'}); return; }
     ev.push({t: sec(st + 8), event: 'title_in'});
-    if (s.keyword) ev.push({t: sec(st + 24), event: 'keyword_highlight'});
-    if (s.symbol) ev.push({t: sec(st + 26), event: s.symbol === 'heart' ? 'heart_appears' : 'spiritual_sparkle'});
-    if (s.pose === 'watering') ev.push({t: sec(st + 30), event: 'water_drop'});
+    if ((s.keywords || []).length || s.keyword) ev.push({t: sec(st + 18), event: 'keyword_highlight'});
+    (s.badges || []).slice(0, 4).forEach((b, k) => ev.push({t: sec(st + 22 + k * 14), event: 'keyword_highlight'}));
+    if (s.effect === 'heart_glow') ev.push({t: sec(st + 26), event: 'heart_appears'});
+    if (s.effect === 'sparkles' || s.effect === 'dome' || s.prophet) ev.push({t: sec(st + 22), event: 'spiritual_sparkle'});
+    if (s.pose === 'watering') ev.push({t: sec(st + 12), event: 'water_drop'});
     if (s.prophet) ev.push({t: sec(st + 6), event: 'glow_on'});
   });
   fs.writeFileSync(`${buildDir}/timeline.json`, JSON.stringify(ev, null, 1));

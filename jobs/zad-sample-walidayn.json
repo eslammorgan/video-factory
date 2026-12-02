@@ -3,63 +3,12 @@
   "page": "zad",
   "title": "دعاء للوالدين",
   "scenes": [
-    {
-      "kind": "hook",
-      "text": "دعوة واحدة.. ربنا علّمهالك علشان أبوك وأمك",
-      "pose": "standing",
-      "symbol": "heart",
-      "sky": "night",
-      "seconds": 3.2
-    },
-    {
-      "dua": "رَّبِّ ارْحَمْهُمَا",
-      "keyword": "ارْحَمْهُمَا",
-      "en": "My Lord, have mercy upon them",
-      "source": "الإسراء: 24",
-      "pose": "raise_hands",
-      "symbol": "heart",
-      "sky": "night",
-      "seconds": 3.4
-    },
-    {
-      "dua": "كَمَا رَبَّيَانِي صَغِيرًا",
-      "keyword": "صَغِيرًا",
-      "en": "as they brought me up when I was small",
-      "source": "الإسراء: 24",
-      "pose": "sitting",
-      "symbol": "house",
-      "sky": "dawn",
-      "seconds": 3.4
-    },
-    {
-      "dua": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ",
-      "keyword": "وَلِوَالِدَيَّ",
-      "en": "Our Lord, forgive me and my parents",
-      "source": "إبراهيم: 41",
-      "pose": "sujood",
-      "symbol": "light",
-      "sky": "dawn",
-      "seconds": 3.6
-    },
-    {
-      "dua": "وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
-      "keyword": "الْحِسَابُ",
-      "en": "and the believers on the Day the account is established",
-      "source": "إبراهيم: 41",
-      "pose": "watering",
-      "symbol": "garden",
-      "sky": "day",
-      "seconds": 4.0
-    },
-    {
-      "kind": "sources",
-      "sources": [
-        "سورة الإسراء: 24",
-        "سورة إبراهيم: 41"
-      ],
-      "sky": "day",
-      "seconds": 3.4
-    }
+    {"kind": "hook", "text": "دعوة واحدة.. ربنا علّمهالك علشان أبوك وأمك", "keywords": ["أبوك", "وأمك"], "setting": "city", "person": "man", "pose": "dua", "effect": "heart_glow", "seconds": 3.4},
+    {"dua": "رَّبِّ ارْحَمْهُمَا", "keywords": ["ارْحَمْهُمَا"], "en": "My Lord, have mercy upon them", "source": "الإسراء: 24", "setting": "garden", "person": "woman", "pose": "watering", "badges": [{"icon": "heart", "label": "رحمة"}, {"icon": "leaf", "label": "صحة"}, {"icon": "sun", "label": "سعادة"}], "seconds": 4.2},
+    {"dua": "كَمَا رَبَّيَانِي صَغِيرًا", "keywords": ["رَبَّيَانِي", "صَغِيرًا"], "en": "as they brought me up when I was small", "source": "الإسراء: 24", "setting": "bedroom", "person": "elder_woman", "pose": "sleeping", "effect": "dome", "seconds": 3.6},
+    {"dua": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ", "keywords": ["اغْفِرْ", "وَلِوَالِدَيَّ"], "en": "Our Lord, forgive me and my parents", "source": "إبراهيم: 41", "setting": "room", "person": "man", "pose": "sujood", "effect": "season", "seconds": 3.8},
+    {"dua": "وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "keywords": ["وَلِلْمُؤْمِنِينَ"], "en": "and the believers on the Day the account is established", "source": "إبراهيم: 41", "setting": "paradise", "person": "family", "effect": "sparkles", "seconds": 4.0},
+    {"kind": "sources", "sources": ["سورة الإسراء: 24", "سورة إبراهيم: 41"], "setting": "paradise", "seconds": 3.4}
   ],
-  "rev": 2
+  "rev": 3
 }
