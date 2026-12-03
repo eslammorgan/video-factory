@@ -112,7 +112,7 @@ for (const [i, sc] of job.scenes.entries()) {
 
 // scene lengths: proportional to how much is said in each scene
 const bodyS = Math.max(MIN_S - OUTRO_S, voice ? voiceS + 0.4 : job.scenes.length * 3);
-const weights = job.scenes.map((s) => Math.max(8, s.say.length));
+const weights = job.scenes.map((s) => Math.max(8, s.say.replace(/<[^>]+>/g, "").length));
 const sum = weights.reduce((a, b) => a + b, 0);
 // every scene stays between 3 and 4 seconds
 const sceneFrames = weights.map((w) => Math.min(4 * FPS, Math.max(3 * FPS, Math.round((w / sum) * bodyS * FPS))));
