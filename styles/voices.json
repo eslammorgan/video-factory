@@ -1,0 +1,9 @@
+{
+ "zad": {
+  "name": "Algenib",
+  "model": "gemini-3.1-flash-tts-preview",
+  "desc": "أجش - Gravelly (اختيار إسلام)",
+  "instruction": "Warm, calm, reverent Egyptian male voice. Slow and heartfelt, like a quiet prayer at night — not a broadcast. Classical Arabic duas with full tashkeel, a short breath pause after each line.",
+  "tags": "square brackets for this model: [short pause] [long pause] [breath] — no laughs or dramatic reactions"
+ }
+}

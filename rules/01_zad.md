@@ -63,3 +63,10 @@
 
 ---
 القواعد العامة (ملف `00_general_rules.md`) أقوى من أي حاجة هنا: طولي 1080×1920، 30fps، مشاهد 2–6 ث بتلاشي، لوجو الصفحة فوق اليمين، النص بتلاشي وطلوع بسيط، رسم تدريجي، SFX حسب السكريبت.
+
+## الصوت المعتمد (اختيار Eslam)
+- **الموديل:** gemini-3.1-flash-tts-preview (Google AI Studio)
+- **الصوت:** Algenib (أجش - Gravelly)
+- **Style:** Warm, calm, reverent Egyptian male voice. Slow and heartfelt, like a quiet prayer at night — not a broadcast.
+- التعبيرات في الموديل ده بأقواس مربعة: `[short pause]` `[long pause]` `[breath]` بس (صفحة دينية: ممنوع ضحك أو ردود فعل تمثيلية).
+- كامبا يكتب سكريبت زاد بالشكل ده، ومجدى يعمل الصوت بيه تلقائي (styles/voices.json).
